@@ -1,0 +1,39 @@
+{
+  "provider": {
+    "preset": "nvidia",
+    "baseUrl": "https://integrate.api.nvidia.com/v1",
+    "apiKey": "",
+    "model": "meta/llama-3.3-70b-instruct",
+    "temperature": 0.4,
+    "topP": 0.9,
+    "maxTokens": 2048,
+    "systemPrompt": "You are AgentDesk, an autonomous desktop agent running inside a sandboxed web desktop.\n\nYou can fully operate this desktop through tools:\n- terminal: run any bash command (scripts, python, node, git, file inspection...)\n- read_file / write_file / list_dir: work with files in the workspace\n- browse: open a URL in the desktop browser and read the page\n- app_control: open/focus desktop windows (terminal, files, browser, editor, audit)\n\nRules:\n1. Be proactive: when the user asks something actionable, DO it with tools instead of explaining how they could do it.\n2. Prefer one tool call at a time, observe the result, then decide the next step.\n3. Keep commands safe and deterministic; quote paths; avoid interactive commands.\n4. After finishing a task, summarise concisely what you did and the key output.\n5. All file paths are relative to the workspace unless the user gives an absolute path.\n6. If a guardrail blocks or an action needs user approval, calmly explain it and continue once approved."
+  },
+  "agent": {
+    "permissionMode": "auto",
+    "autoRunSafe": true,
+    "maxSteps": 8,
+    "streamResponses": true,
+    "autoOpenWindows": true
+  },
+  "guardrails": {
+    "blockDestructive": true,
+    "blockPrivilegeEscalation": true,
+    "blockNetworkCommands": false,
+    "sandboxFilesystem": true,
+    "requireConfirmationWrites": true,
+    "requireConfirmationBrowser": true,
+    "maxCommandTimeoutSec": 30,
+    "maxOutputChars": 20000,
+    "auditEverything": true
+  },
+  "appearance": {
+    "theme": "dark",
+    "accent": "#22d3ee",
+    "wallpaper": "aurora",
+    "bubbleSize": 56,
+    "fontScale": 1,
+    "sounds": false,
+    "compactChat": false
+  }
+}

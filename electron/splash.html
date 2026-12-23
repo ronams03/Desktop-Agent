@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AgentDesk</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(120% 120% at 15% 10%, #12324a 0%, #0a1220 45%, #060a12 100%);
+        color: #e6f1ff;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        user-select: none;
+      }
+      .wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 28px;
+        text-align: center;
+      }
+      .orb {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #22d3ee, #3b82f6);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 42px rgba(34, 211, 238, 0.4);
+        font-family: Consolas, "Courier New", monospace;
+        font-weight: 700;
+        font-size: 30px;
+        color: #06121c;
+        animation: float 2.2s ease-in-out infinite;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        color: #93a8c4;
+      }
+      .bar {
+        width: 180px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .bar::after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #22d3ee, #60a5fa);
+        animation: slide 1.3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      @keyframes slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(360%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .orb,
+        .bar::after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="orb">&gt;_</div>
+      <h1>AgentDesk</h1>
+      <p>Starting your desktop agent…</p>
+      <div class="bar"></div>
+    </div>
+  </body>
+</html>

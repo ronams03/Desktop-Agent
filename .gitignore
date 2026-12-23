@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# Next.js build output & caches
+.next/
+out/
+
+# packaged desktop builds (electron-builder output)
+dist/
+release/
+
+# runtime agent state / user inbox
+.desktop-agent/
+
+# environment & secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
